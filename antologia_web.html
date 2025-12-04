@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Antología de microrrelatos — Más allá de la imaginación</title>
+  <style>
+    :root{
+      --bg: #0f0b08;
+      --card-bg: #3c2a17;
+      --card-text: #f5e6d3;
+      --card-accent: #d2b48c;
+      --reader-bg: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      --reader-text: #e7e7e7;
+      --overlay-bg: linear-gradient(180deg,rgba(2,6,23,.6),rgba(2,6,23,.75));
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: 'Georgia', serif;
+      background: radial-gradient(circle at center, rgba(20,18,16,1) 0%, rgba(8,6,5,1) 100%);
+      color:var(--card-text);
+      padding:32px;
+    }
+
+    .container{max-width:960px;margin:0 auto}
+    h1.site-title{text-align:center;font-size:2.2rem;margin:6px 0 28px;color:#000;text-shadow:0 0 12px rgba(0,0,0,.45);}
+    p.lead {
+  color: #000;
+}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+
+    .card{
+      background:var(--card-bg);
+      color:var(--card-text);
+      padding:18px;border-radius:12px;cursor:pointer;
+      box-shadow:0 8px 18px rgba(0,0,0,.5);
+      transition:transform .28s,cubic-bezier(.2,.9,.2,1);
+      border:1px solid rgba(255,255,255,0.03);
+      min-height:110px;display:flex;flex-direction:column;justify-content:center;
+    }
+    .card:hover{transform:translateY(-6px)}
+
+    .card h2{margin:0 0 8px;font-size:1.15rem}
+    .card p.meta{margin:0;opacity:.85;font-size:.92rem}
+
+    /* Theme-specific variables for cards (affect card appearance) */
+    .card[data-theme="luna"]{ --card-bg:#071026; --card-text:#eaf3ff; }
+    .card[data-theme="consciencia"]{ --card-bg:#0c2b2a; --card-text:#dffcf9; }
+    .card[data-theme="lienzo"]{ --card-bg:#3c2a17; --card-text:#fff1e0; }
+    .card[data-theme="grano"]{ --card-bg:#5b3518; --card-text:#fff6ea; }
+    .card[data-theme="pistolero"]{ --card-bg:#2b1408; --card-text:#ffe9cf; }
+    .card[data-theme="mar"]{ --card-bg:#073742; --card-text:#dff9ff; }
+    .card[data-theme="bota"]{ --card-bg:#24132b; --card-text:#f7eaff; }
+    .card[data-theme="pintar"]{ --card-bg:#2b4e2e; --card-text:#eaffef; }
+    .card[data-theme="espacio"]{ --card-bg:#071228; --card-text:#e6f7ff; }
+    .card[data-theme="nevada"]{ --card-bg:#0b1a26; --card-text:#f1fbff; }
+
+    /* Modal */
+    #overlay{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+      background:var(--overlay-bg);
+      backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .28s
+    }
+    #overlay.open{opacity:1;pointer-events:auto}
+
+    .reader{
+      width:min(1000px,94%);max-height:88vh;overflow:auto;border-radius:14px;padding:30px;
+      background:var(--reader-bg);
+      color:var(--reader-text);
+      box-shadow:0 30px 80px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.03);
+      transform:translateY(18px);transition:transform .35s
+    }
+    #overlay.open .reader{transform:none}
+
+    .reader .title{font-size:1.6rem;margin:0 0 8px}
+    .reader .subtitle{opacity:.75;margin:0 0 16px}
+    .reader .content{line-height:1.7}
+    .reader .controls{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+    .btn{background:var(--card-accent);border:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--card-text)}
+
+    @media (max-width:520px){.reader{padding:18px}.reader .title{font-size:1.2rem}}
+  </style>
+  <style>
+    body {
+      background-image: url('https://i.imgur.com/vZCFU8C.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 8px solid #CC7722;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }: url('https://i.imgur.com/vZCFU8C.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="site-title">Más allá de la imaginación</h1>
+   <p class="lead" style="color: #000; text-align: center;">
+    Pincha en un título y descubre la historia
+</p>
+
+
+    <div class="grid" id="storyGrid">
+      <article class="card" data-theme="luna" data-title="Luz de Luna" data-id="luz" role="button" tabindex="0">
+        <h2>Luz de Luna</h2>
+      </article>
+
+      <article class="card" data-theme="consciencia" data-title="Consciencia" data-id="consciencia" role="button" tabindex="0">
+        <h2>Consciencia</h2>
+      </article>
+
+      <article class="card" data-theme="lienzo" data-title="Lienzo en blanco" data-id="lienzo" role="button" tabindex="0">
+        <h2>Lienzo en blanco</h2>
+      </article>
+
+      <article class="card" data-theme="grano" data-title="Grano de arena" data-id="grano" role="button" tabindex="0">
+        <h2>Grano de arena</h2>
+      </article>
+
+      <article class="card" data-theme="pistolero" data-title="El pistolero del Sol" data-id="pistolero" role="button" tabindex="0">
+        <h2>El pistolero del Sol</h2>
+      </article>
+
+      <article class="card" data-theme="mar" data-title="Regalo del mar" data-id="regalo" role="button" tabindex="0">
+        <h2>Regalo del mar</h2>
+      </article>
+
+      <article class="card" data-theme="bota" data-title="Bota alto, pelota" data-id="bota" role="button" tabindex="0">
+        <h2>Bota alto, pelota</h2>
+      </article>
+
+      <!-- nuevas tarjetas -->
+      <article class="card" data-theme="pintar" data-title="Pintar un árbol" data-id="pintar" role="button" tabindex="0">
+        <h2>Pintar un árbol</h2>
+      </article>
+
+      <article class="card" data-theme="espacio" data-title="Saludos desde el espacio" data-id="espacio" role="button" tabindex="0">
+        <h2>Saludos desde el espacio</h2>
+      </article>
+
+      <article class="card" data-theme="nevada" data-title="Nevada" data-id="nevada" role="button" tabindex="0">
+        <h2>Nevada</h2>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="overlay" aria-hidden="true">
+    <div class="reader" role="dialog" aria-modal="true">
+      <div class="reader-head">
+        <h3 class="title">Título</h3>
+        <p class="subtitle">Subtítulo — atmósfera</p>
+      </div>
+      <div class="content"></div>
+      <div class="controls">
+        <button class="btn ghost" id="closeBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Selecciones DOM
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const overlay = document.getElementById('overlay');
+    const reader = overlay ? overlay.querySelector('.reader') : null;
+    const titleEl = reader ? reader.querySelector('.title') : null;
+    const subtitleEl = reader ? reader.querySelector('.subtitle') : null;
+    const contentEl = reader ? reader.querySelector('.content') : null;
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Textos completos (claves coinciden con data-id)
+    const texts = {
+      luz: `Salió el sol temprano por la mañana y decidí ir a dar un paseo por la montaña. Me habían advertido muchas veces del peligro de acercarme al bosque, pero me sentía con afán de aventuras. Me adentré entre los rascacielos de madera que cubrían el sendero del bosque. Avanzaba sin saber la razón de tanto revuelo por el bosque. Qué extraño, se ha levantado un viento que hace crujir incluso a las ramas más fuertes de los árboles. Cierro los ojos para evitar que me entre nada en los ojos. Se acabó, de pronto ya no hay más viento, calma. Abro los ojos y me quedo paralizado. ¿Qué es aquello de allí? Es la silueta de una chica. La veo en la distancia y aunque resplandezca el sol, solo puedo ver la luna reflejada en su piel. Se va acercando y me fijo mejor, ya no es una simple silueta resplandeciente en la lejanía. Levanta la cabeza y su mirada me hipnotiza como un truco de magia que no estabas convencido de que funcionaría contigo. No puedo articular palabra alguna, solo puedo mirar su figura atónito. ¿Qué me pasa? Habla, di algo. ¿Y qué digo? Me repetía mi mente. Ella se movía a mi alrededor, me observaba y yo no podía hacer otra cosa que seguir su trayectoria. En un momento inesperado suelta una risa. Como un soplido del viento que hace volar un paraguas, llegó a mi mente ese sentimiento de curiosidad por los misterios que podría esconder su sonrisa. Me dice que siga su rastro y aparece otra ventisca. Cuando vuelvo a abrir los ojos ya no está, se ha desvanecido. Miro a mí alrededor y veo algo extraño, sin darme cuenta he pasado de estar dentro del bosque a estar a la entrada de este. ¿Qué ha pasado? ¿Un golpe de calor? ¿Me he desmayado? Sigo con mi paseo hasta que comienza a ponerse el sol. Pasé todo el día fuera. La luna está resplandeciente, que bonito. Me asomo a la ventana y no puedo evitar pensar en esa chica del bosque, ¿sería un sueño? Da igual, me voy a dormir. Tumbado en la cama y cerrando ya los ojos, veo un haz de luz entrar por mi ventana. Me levanto a ver y al asomarme a la ventana la veo, es ella. Me hace un gesto para que la siga, pero ella se aleja en dirección las estrellas. Saco fuerzas, respiro, el corazón a mil, cojo carrerilla, cierro los ojos... salto. La brisa de la noche me abre los párpados y veo mi casa bajo mis pies. Vuelo, no me lo puedo creer. La chica se acerca, me coge de la mano y me eleva aún más. Volamos sin preocuparme por volver. En un momento, allí en la inmensidad del cielo, nuestros movimientos habían formado una constelación con forma de libertad. Cierro los ojos, no quiero que esto acabe. Los abro y despierto, estoy en mi cama, en silencio. Permanezco varios minutos así. Ya es de día. Me paso el día divagando en mi mente. Salgo a ver el atardecer. Se hace la noche y vuelvo a casa. Abro la puerta y me voy a dormir. La luna ya no está tan resplandeciente, pero algo me hace sonreír.  Algo me hace volver a mirar, ahí estaba la constelación llamada libertad.`,
+      consciencia: `En lo más profundo de mi ser ya sabía que ese lugar tenía algo especial. Esa casa tenía cierta magia que me intrigaba. Una casa que desde fuera apreciaba cierto deterioro, pero que por dentro se mantenía joven y llamativa como en sus primeros años. Todo está muy bien cuidado. Llego a un pasillo aparentemente largo. Curioso de mí, decido explorarlo. No veo el final, es un pasillo muy largo. En las paredes de ambos lados se pueden contemplar una gran variedad de fotos e imágenes que me resultan familiares. Como si toda mi vida pasara ante mis ojos. Son partes de mi vida. Momentos inolvidables. Es una sucesión de recuerdos. Recuerdos de mi infancia. ¿Qué es este lugar? ¿Acaso he muerto y esto es lo que hablan de ver tu vida pasar? Continúo por el pasillo de final inalcanzable. No sé que va a ocurrir. ¿Y si es cierto que esto no acaba nunca? Sigo y sigo y no veo un final. A mis lados me persiguen los recuerdos. Quiero volver a mi vida. Ya he tenido suficiente. Corro y no llego. Voy tan rápido que mis recuerdos pasan de ser fotos a películas. Todo va muy deprisa. En un momento de revelación me paro a pensar la razón de mi llegada a esta casa. No consigo acordarme. Simplemente aparecí. Noto algo raro, siento como si las paredes se moviesen, como si esta casa tuviera conciencia. Ahí lo tuve claro, era obvio, tantos recuerdos... escucho algo. Oigo una voz que dice 3...2...1 y al terminar la cuenta atrás despierto en un escenario. ¿Qué tal estás? Me pregunta un hombre. Me siento bien. El público aplaude eufórico. Me he perdido el truco de hipnosis.`,
+      lienzo: `¿Qué vas a dibujar? Pregunté a la chica sentada en un banco del parque. ¿Qué? Respondió ella sorprendida. -El lienzo, ¿vas a dibujar algo? Insistí. -Ah sí, pero todavía no sé el qué. No tengo pinceles. ¿Ninguno? Pregunté yo extrañado -No hace falta, me respondió ella orgullosa. Tras eso, ambos nos quedamos en silencio. Ella sentada frente a su lienzo, yo de pie frente a ella. Me hizo un gesto para sentarme a su lado. El viento soplaba, pero no muy fuerte. Lo suficiente para poder respirar aire nuevo cada vez. En el parque había gente, pero no mucha. La suficiente para no borrar el sonido de los árboles bailando. La chica sigue callada, se nota un ambiente tranquilo, con una respiración profunda. Justo cuando estoy a punto de preguntarle su nombre, se gira hacia mí y me pregunta. ¿Alguna vez has soñado ser parte de un paisaje? No sabía si entendía bien la pregunta. ¿De un paisaje? Invito a una precisión de la pregunta. Sí, ser parte del paisaje de alguien, una inspiración que pintar, un tema del que hablar… Ser ese árbol que danza al ritmo del viento y al coro de los pájaros. Ser la nube con forma de dragón que ves en un atardecer de otoño. ¿Entiendes? Trago saliva y asiento con la cabeza. Un paisaje es una historia, sigue ella, una historia que no sabías que ocurriría, pero que dejas reflejado en una imagen y una vez ocurre una vez, siempre recordarás esa historia cada vez que veas ese paisaje. No me estaba enterando muy bien de lo que me estaba contando, pero había algo en su voz y en su mirada que me hacía seguir escuchando. parecía ilusionada. Al final pasó la tarde y nos tuvimos que despedir. Ella no había ni empezado a pintar el lienzo, pero me dijo que lo acabaría el próximo día. Al día siguiente volví a ese banco con la esperanza de encontrarme con la artista, pero solo había un lienzo, el suyo. En él, se mostraba un parque durante un atardecer, con un dragón hecho de nubes que desde el cielo soplaba para mover los árboles, que agitaban sus ramas a la vez. Bajo los árboles, un banco y en él, una pareja de ancianos. Qué recuerdos de aquella tarde cuando nos conocimos.`,
+      grano: `Y quién sabe qué hubiera pasado si hubiese  hecho las cosas diferentes a cómo las hice. Sí, podría haberme planteado algunos temas antes de empezar con esto, pero no habría sido igual. Ya no vale pensar en eso. Ya está hecho. En efecto, podría haber pedido ayuda a alguien y no haberme aventurado yo solo a hacerlo. Incluso podría haber tomado esos consejos que se me dieron antes de comenzar. Hubiera cambiado mucho el desenlace que ahora se me presenta ante mí. Como ya he dicho, no vale la pena pensarlo, pero no puedo evitarlo. Oigo a mi madre que me llama y me empiezo a poner nervioso, ¿qué hago? Ya no hay vuelta a atrás, lo he fastidiado todo. Qué va a pensar ahora de mí. Recaigo en la culpa y en el arrepentimiento. ¿Acaso necesitaba castigarme de esta forma? No pasa nada, tranquilo; me dirían algunos. ¿Cómo se te ocurre? Me dirían otros. Ha sido un error al fin y al cabo, ¿no? Ojalá hubiera una forma de volver atrás y darle la vuelta a la tortilla para que así no sienta ahora esta presión en el pecho por lo que he hecho. Sé que es imposible. No sé qué hacer. Le dije a mi madre que yo me encargaría. Depositó en mí su confianza y yo le he fallado. ¿Cómo le voy a mirar a los ojos ahora? Tengo que buscar alguna solución. ¿La hay? Sí, siempre hay solución. En cualquier caso qué más da, creo soy demasiado exagerado. Es solo una tortilla que se me ha quemado. Hago otra y listo.`,
+      pistolero: `Existió una vez un hombre; un pistolero capaz de vencer hasta al más rápido de los pistoleros. Era tan rápido que se decía que era imposible ver cómo sacaba su revólver de la funda. Solo se oía el disparo y el pistolero ya había guardado el arma de nuevo. Nadie comprendía como un ser humano podía ser tan rápido. Lo más terrorífico de todo es que no fallaba nunca. De esta forma, los ciudadanos del pueblo en el que vivía siempre estaban alerta para no causarle problemas.
+Una tranquila mañana entró el primer rayo de luz por la ventana de la habitación del pistolero. Este, asombrado por lo que había pasado por alto, se levantó de un salto. Aún no era el más rápido, aún no había desafiado al más rápido. Aún no se había enfrentado al Sol. Dispuesto a ganar al que veía como su contrincante más difícil hasta la fecha, el pistolero se puso a entrenar sin descanso. Incluso por las noches el pistolero salía a su jardín a practicar. Más rápido. Casi ni se veía el disparo. Estaba listo. Ya podía vencer al Sol en un duelo. Para comprobar bien el resultado, colocó una diana en la pared y justo en el momento del amanecer se vería quién es más veloz. Llegado el momento, el pistolero se preparó. Estaba nervioso. Comenzó a ver luz, el primer rayo de sol estaba apunto de salir. ¡Bang! No se lo podía creer, el Sol llegó antes de que pudiera sacar el arma y disparar siquiera. Para cuando el pistolero disparó, el Sol ya alumbraba la diana al completo. Era el primer duelo que perdía. Desolado, el pistolero se subió a su caballo y emprendió un viaje hasta llegar al Sol para así descubrir el secreto de su rapidez. Cabalgó y cabalgó hacia el horizonte sin mirar atrás. Cuenta la leyenda que si te fijas bien en el horizonte justo cuando empieza a amanecer, junto a los primeros rayos de luz se verá la silueta de ese pistolero. El pistolero que desafió al Sol.
+`,
+      regalo: `Un viejo marinero tranquilo. Un marinero que vivía solitario en su cabaña cerca de la orilla marina tras abandonar la vida de alta mar debido a un accidente de barco en el que perdió a su amada. No necesitaba compañía, con sus libros sobre el océano le bastaba. Se pasaba los días leyendo y cuando no lo hacía, cogía su sombrero y su silla y la plantaba en la orilla del mar para observar las olas, en calma, romper a sus pies. Con la brisa acariciando sus mejillas, el sonido de las olas como melodía en sus oídos y el olor a playa, el marinero vivía tranquilo en su hogar. Una tarde, la brisa fue más fuerte de lo que esperaba y su sombrero salió volando recorriendo la orilla. El marinero, sorprendido, salió corriendo detrás de su sombrero. No lo alcanzaba, el sombrero salió volando y el marinero no tuvo más opción que sentarse en la arena y ver cómo su sombrero se iba. A la mañana siguiente, el marinero  no tenía ganas de leer y salió directamente con su silla, pero sin sombrero, a la orilla del mar. Sentado, observó con atención y vio que se acercaba algo con las pequeñas olas. Era su sombrero. Ilusionado, lo cogió y vio que no era simplemente su sombrero, sino que hizo de balsa para traer un libro. Qué extraño, pensó. Al abrirlo, no estaba mojado, pero tenía algo que le sorprendió. El libro tenía una portada donde aparecía una foto de su cabaña. Comenzó a leer y pronto se dio cuenta. Lo que empezó a leer era la historia de su vida desde que dedicó su vida a la mar. ¿Cómo era posible? ¿Quién sabía tanto de su vida? Ahora tenía su propia biografía en sus manos y no sabía de dónde había salido. Siguió leyendo y leyendo. Atento a los detalles. Todo estaba correcto. Al llegar al presente se llenó de curiosidad por saber si estaba escrito su futuro. Decidió no leer más. ya casi había anochecido. Cerró el libro, recogió su silla y volvió a su cabaña. El libro permaneció en su mesilla durante varios días hasta que le pudo la curiosidad y optó por leer lo que sería su futuro. Según leía, sus ojos se empezaron a abrir como platos. Su respiración se hacía cada vez más fuerte. No podía parar de leer. Pasaba las páginas una tras otra. Comenzó a llorar. Dejó el libro sobre la mesilla, abrió la puerta de su cabaña, salió a la playa, se metió en el mar, respiró profundo por última vez con las lágrimas aún en su mejilla y se adentró en el agua sin dejar rastro. Un soplido de aire entró por la puerta abierta de su cabaña y cerró el libro donde en la última página se podía observar la firma de su amada, que le esperaba en lo más profundo del mar.`,
+      bota: `Hace mucho tiempo existió una niña que tenía una pelota saltarina de colores. Muchos colores. Para la niña, su pelota era el tesoro más preciado que podía imaginar. La botaba siempre, en todos lados. No se cansaba nunca. Cada día la lanzaba más fuerte para que rebotase más alto. Más y más. Se esforzaba por lanzarla lo más alto posible. Un día la coló en el tejado de su casa. Otro la coló en lo más alto del árbol más grande. Otro, botó tan alto que la coló en lo más alto de una colina. Pero ella seguía. Una noche, se sentó en el prado a mirar el cielo, oscuro. Tan oscuro que daba miedo verlo. Ahí se le ocurrió una gran idea, ella misma pintaría el cielo. Dispuesta a cumplir su sueño, cogió su pelota y la pintó de blanco. Un blanco blanquísimo, que incluso brillaba. Cogió la pelota, la golpeó contra el suelo y la hizo rebotar hasta el cielo. La pelota empezó a subir y subir sin bajar el ritmo hasta que llegó a lo más alto. Una vez allí, comenzó a bajar a una velocidad aún mayor. La niña recogió la pelota y miró al cielo. Se había quedado un punto blanco. Había creado la primera estrella. Cada noche realizó el mismo proceso y creaba varias estrellas por noche. A veces lanzaba la pelota al azar y otras creaba dibujos en el cielo a las que llamó constelaciones. Pasaban los años y el cielo cada vez estaba más iluminado, las noches ya no eran tan oscuras. La gente empezó a salir de sus casas al anochecer para ver dónde estaría la próxima estrella. La niña, que acabó creciendo, nunca desveló su secreto. Jamás reveló que ella hacía esos puntos en el cielo. Ya mayor, quería hacer algo mucho más a lo grande de lo que había estado haciendo hasta el momento. Trabajó muy duro hasta que al fin lo consiguió. Fabricó la pelota saltarina más grande jamás vista. La pintó de blanco, pero  la pintura se resbalaba, no se quedaba mucho tiempo. Tuvo una gran idea. Esta vez, ella saltaría con la pelota. Se subió al lugar más alto. .. y saltó sin pensarlo aferrada a su pelota saltarina. La pelota subió y subió. La chica, con el viento en la cara, veía alejarse lo que había sido su hogar mientras se despedía desde lo lejos. Ya no se veía su casa. La pelota subió y subió todavía más. De repente, se paró y se quedó quieta allí arriba. La chica sabía que ya había llegado a lo más alto. Había conseguido poner el punto blanco más grande del cielo, la luna. Ahora su misión era pintar la pelota cada vez que se quitase la pintura para que no se quedase oscura. Cada cierto tiempo coge su pintura y devuelve a la luna el blanco que haya perdido. A veces, cuando ya está blanca, la chica coge su pelota saltarina pequeña, la pinta y la lanza al cielo creando así las estrellas fugaces. Y es que la chica había cumplido su sueño y no solo eso, sino que había alumbrado los sueños de los demás.`,
+
+      pintar: `Hace tiempo, mucho tiempo, había una ciudad sin color, que parecía muerta. Solo había casas iguales, no había belleza en el paisaje. Los árboles habían desaparecido y nadie se acordaba ya de ellos. Desde una ventana, un artista buscaba la inspiración en el horizonte, pero estaba harto de ver siempre lo mismo. No le veía sentido alguno a la vista si no era capaz de disfrutarla. Solo casas y edificios. A lo lejos, vio una explanada árida, que iba a ser utilizada para construir más casas. Tuvo una gran idea. Rápidamente, cogió su pincel y muchos colores; tantos como pudo, y salió corriendo hacia aquella explanada vacía. El solo veía ahí un lienzo en blanco. Dispuesto a devolver la alegría a la ciudad, agarró su pincel y dibujó una flor en el suelo. Después cogió otro color y dibujó otra diferente. Ya no recordaba cómo eran las flores, ni los árboles, ni las plantas. De esta forma, dibujaba formas al azar, con diferentes colores y creó un pequeño montón de flores en el suelo. Cansado de ese día, el artista volvió a su casa con la intención de volver al día siguiente. Sin embargo, cuando llegó a su casa, gota tras gota formaron la lluvia. Así toda la noche lloviendo. El artista se entristeció al saber que las flores que había dibujado se habrían borrado. Aún así, a la mañana siguiente, se levantó dispuesto a repetir la obra del día anterior. Cogió su pincel y sus pinturas y corrió hacia la explanada. Según se acercó, algo le extrañó. Un gran grupo de personas rodeaba la explanada. Se asomó y casi se cae de culo al presenciar que las flores que había pintado el día anterior se habían convertido en flores de verdad. Estaban ahí. Asombroso. No se lo podía creer. Cuando dijo que había sido él, nadie le creyó. Se reían de él y les prometió que dibujaría un árbol, uno gigante, que se viera desde el más alto rascacielos. Así, las personas allí reunidas aceptaron el reto. El artista, comenzó a pintar. Color a color, formó un árbol que ocupaba casi toda la explanada. Y siguió dibujando detalles. Puso hojas de muchas formas y flores, más flores. Las personas quedaron impresionadas ante el talento del artista, pero seguían sin creer que aparecería un árbol. El artista se fue a casa con la cabeza bien alta. Esa noche no llovió nada; fue una noche tranquila. A la mañana siguiente, el artista llegó a la explanada y las risas y burlas le llegaron de sopetón cuando vio que su dibujo seguía intacto. Salió corriendo avergonzado a su casa. ¿Por qué no había funcionado? Más tarde, salió a la explanada cuando ya no había nadie de espectador. Se arrodilló ante el dibujo y se le cayó una lágrima. Tras su lágrima y como si se compadeciese de él, el cielo empezó a llorar dando lugar a una tranquila lluvia. Todo empapado, el artista se levantó dispuesto a irse, pero antes de poder siquiera intentarlo, se apareció ante él un pequeño tallo del suelo. Pronto, ese tallo creció y creció y creció. No paraba de subir y de hacerse más grande. Le salieron muchas hojas y todas las flores que él había dibujado. Se alzaba ante él un árbol tan grande que casi no podía ver lo más alto y tan colorido que era imposible dejar de mirar. Lo había conseguido. Poco a poco, la gente se empezó a acercar con los ojos como platos. Sin decir palabra, todos se volvieron a sus casas. Tras un rato de asombro en soledad del artista ante el imponente árbol, la gente empezó a aparecer de nuevo, pero esta vez no solo para asombrarse. Todos venían con pinceles y pinturas dispuestos a crear su propia planta. Comenzaron a pintar en todos los sitios posibles, no solo en la explanada; y cada vez que llovía, crecía un nuevo mundo. Así, en poco tiempo, una ciudad carente de color, volvió a la vida.`,
+
+      espacio: `Esta es la curiosa historia de un chico que se hizo astronauta porque se enamoró. Pero no se enamoró de cualquier persona no, se enamoró de una estrella.
+Cuando era bien joven, al chico le gustaba explorar sobre el espacio y su más ansiado sueño por aquel entonces era tener un telescopio para poder ver todos esos astros de los que había leído y oído hablar. Llegado su cumpleaños, su asombro fue mayúsculo al comprobar que por fin tenía su ansiado telescopio. Esa misma noche, lo preparó todo para poder mirar más allá del cielo. Lo colocó en su ventana. Estaba nervioso. Se quedó un rato contemplando el cielo como lo había visto hasta el momento antes de verlo en profundidad. Se acercó, puso el ojo y miró. Con la piel de gallina, el chico empezó a sentir fuertes emociones al ver, que todo lo que veía era tal y como lo imaginaba. Esa noche no pegó ojo. Tras ese día, cada noche se asomaba a su telescopio a mirar. El chico fue creciendo y nunca perdió esa ilusión. Todo era maravilloso. Sin embargo, un día, notó algo extraño en el cielo. Había una estrella que no había visto nunca. Era una estrella diferente, una estrella que brillaba más que el resto. ¿Cómo es posible que no se diera cuenta antes? Ajustó bien la mirilla del telescopio y acercó el zoom. La estrella se giró y le miró. Se cayó de culo, sorprendido por lo que acaba de ver. Desconocía que algo así pudiera pasar. Se volvió a asomar. La estrella seguía mirando en su dirección y el chico notó que le hablaba. No sabía que estaba pasando, pero la estrella le estaba hablando y él entendía todo lo que le decía. Él intentó seguirle la conversación y funcionaba. Estaba hablando con una estrella. Esa noche fue mágica. No veía el final. Desde entonces, noche tras noche siguió hablando con la estrella. Ella le contaba historias sobre el espacio y él empezó a fascinarse cada vez más hasta el punto que se enamoró. Un día le contó a la estrella su plan de ser astronauta y así poder verse cara a cara. Le pareció muy bien. Se marcó ese objetivo. Quería conocer de cerca a esa estrella. Por el día, el chico estudiaba duro y por la noche, hablaba con la estrella. Pasaron los años y ya estaba listo. Se encontraba en el punto más importante de su vida, se puso su traje y se metió en la nave. 3...2...1..., Despegue. La nave empezó a subir y a subir. Cerré los ojos. Noté cómo subía cada vez más. Un destello me cegó de repente incluso con los ojos cerrados. Cuando los abrí, vi una cara que me resultaba familiar; una sonrisa, que me hacía divagar; y una mirada que me podía enamorar. Era ella, mi estrella. Los ojos de ambos brillaron y sin decir palabra, nos cogimos de la mano y nos fuimos volando como estrellas fugaces.`,
+
+      nevada: `Prestad atención a la historia que os voy a contar porque aunque pueda empezar algo incoherente al principio, no es más que un principio y lo bonito aquí es esperar al final. Esta historia habla de una gran nevada y un amor a priori imposible y para ello, tenemos que viajar a un pequeño pueblo donde la nieve todavía no se había dado a conocer. En este pueblo había una pequeña casa y en ella vivía un anciano al que todo el mundo tomaba por loco. Afirmaba el anciano que un día llegaría un gran manto blanco sobre el pueblo y todo lo cubriría. El anciano no era originario del pueblo y contaba historias sobre algo que ocurría en su lugar de origen llamado nieve y su capacidad para provocar en los más curiosos la capacidad de soñar despierto, ¿os imagináis? Los niños y las niñas del pueblo siempre iban a su portal a escuchar esas historias y en el pueblo, aunque se le considerara loco, se le veía como uno más. Un niño le preguntó acerca de la nieve y cómo estaba tan seguro de que caería ese gran manto del que hablaba. “Mi amada me lo dijo ella vive en un copo de nieve”. Así respondió a la pregunta que picaba la curiosidad del niño. “Me dijo hace tiempo que vendría a buscarme”. Los niños reían con esas historias y el anciano era feliz contándolas. El tiempo pasaba y esa nieve de la que hablaba seguía sin aparecer. Llegó un momento en que el anciano apenas se podía levantar del sillón desde el que miraba hacia la ventana esperando ver los copos de nieve caer. A menudo se quedaba dormido imaginando el momento. Una noche un fuerte viento abrió la ventana y el frío comenzó a entrar. El anciano se despertó y al abrir los ojos solo pudo gritar de alegría. Copo a copo, se iba formando un blanco montoncito sobre el marco de la ventana. Él intentó levantarse, pero sus piernas no respondían a pesar del entusiasmo. “Tranquilo” le dijo una voz “yo te ayudo”. Su amada le agarró de las manos y le levantó. Él no podía pronunciar palabra por la emoción y de sus ojos no paraban de brotar lágrimas. ¿Bailamos? Le preguntó ella. Solo podía afirmar con la cabeza. La habitación se tornaba blanca a medida que se movían con la melodía de un viento que no paraba de soplar. A la mañana siguiente todos los habitantes del pueblo quedaron sin palabras ante lo que estaban viendo y todos los niños y niñas del pueblo fueron corriendo a ver al anciano. Al llegar y para sorpresa de todo el mundo, el anciano no estaba y apenas había nieve en su casa a pesar de estar las ventanas abiertas. En su sillón, solo un bastón desprovisto de dueño. Al ir a cerrar la ventana, aquel niño que preguntó al principio, ¿os acordáis? Pues al ir a cerrar la ventana vio un copo de nieve sobre el cristal y al acercarse a observar, vio dentro del copo de nieve una joven pareja que bailaba sobre la nieve. El chico del copo alzó la mirada, sonrió y le guiñó un ojo al niño. Después, el copo salió volando y se perdió entre el gran manto blanco que había caído sobre un pueblo, donde ahora sí, la nieve ya se había dado a conocer.`
+    };
+
+    // Theme config for reader/overlay (colors tuned per story)
+    const themeMap = {
+      luna: {
+        readerBg: 'linear-gradient(180deg, #05102a 0%, #021018 100%)',
+        readerText: '#eef6ff',
+        overlayBg: 'linear-gradient(180deg, rgba(3,8,24,.85), rgba(2,6,18,.92))'
+      },
+      consciencia: {
+        readerBg: 'linear-gradient(180deg, #072c2a 0%, #041413 100%)',
+        readerText: '#e8fffb',
+        overlayBg: 'linear-gradient(180deg, rgba(2,12,12,.85), rgba(2,6,10,.92))'
+      },
+      lienzo: {
+        readerBg: 'linear-gradient(180deg, #3c2a17 0%, #21160c 100%)',
+        readerText: '#fff2e2',
+        overlayBg: 'linear-gradient(180deg, rgba(48,32,18,.85), rgba(18,12,6,.92))'
+      },
+      grano: {
+        readerBg: 'linear-gradient(180deg, #6b3f1f 0%, #2f1609 100%)',
+        readerText: '#fff6e8',
+        overlayBg: 'linear-gradient(180deg, rgba(60,36,18,.85), rgba(20,10,5,.92))'
+      },
+      pistolero: {
+        readerBg: 'linear-gradient(180deg, #3d1b06 0%, #150600 100%)',
+        readerText: '#fff0dc',
+        overlayBg: 'linear-gradient(180deg, rgba(60,22,6,.85), rgba(18,6,2,.92))'
+      },
+      regalo: {
+        readerBg: 'linear-gradient(180deg, #063b45 0%, #022428 100%)',
+        readerText: '#eaffff',
+        overlayBg: 'linear-gradient(180deg, rgba(2,27,29,.85), rgba(1,12,14,.92))'
+      },
+      bota: {
+        readerBg: 'linear-gradient(180deg, #2a1430 0%, #0d0610 100%)',
+        readerText: '#fff2ff',
+        overlayBg: 'linear-gradient(180deg, rgba(22,8,29,.85), rgba(8,4,12,.92))'
+      },
+      pintar: {
+        readerBg: 'linear-gradient(180deg, #284a2f 0%, #122612 100%)',
+        readerText: '#f0fff4',
+        overlayBg: 'linear-gradient(180deg, rgba(18,40,22,.85), rgba(6,12,6,.92))'
+      },
+      espacio: {
+        readerBg: 'linear-gradient(180deg, #021129 0%, #000814 100%)',
+        readerText: '#e9f7ff',
+        overlayBg: 'linear-gradient(180deg, rgba(1,6,16,.85), rgba(0,4,8,.92))'
+      },
+      nevada: {
+        readerBg: 'linear-gradient(180deg, #062034 0%, #08121a 100%)',
+        readerText: '#f8feff',
+        overlayBg: 'linear-gradient(180deg, rgba(6,16,26,.85), rgba(2,8,12,.92))'
+      }
+    };
+
+    // Attach handlers defensively
+    if(cards && cards.length && reader && contentEl){
+      cards.forEach(card => {
+        card.addEventListener('click', ()=> openReader(card));
+        card.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openReader(card) });
+      });
+    }
+
+    function openReader(card){
+      const theme = card.getAttribute('data-theme');
+      const title = card.getAttribute('data-title');
+      const id = card.getAttribute('data-id');
+
+      const cfg = themeMap[theme] || { readerBg: 'linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01))', readerText: '#e7e7e7', overlayBg: 'linear-gradient(180deg,rgba(2,6,23,.6),rgba(2,6,23,.75))' };
+
+      document.documentElement.style.setProperty('--reader-bg', cfg.readerBg);
+      document.documentElement.style.setProperty('--reader-text', cfg.readerText);
+      document.documentElement.style.setProperty('--overlay-bg', cfg.overlayBg);
+
+      if(titleEl) titleEl.textContent = title || '';
+      if(subtitleEl) subtitleEl.textContent = card.querySelector('.meta')?.textContent || '';
+
+      const html = texts[id] || '<p>Relato no disponible.</p>';
+      if(contentEl) contentEl.innerHTML = html;
+
+      if(overlay){ overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); }
+      if(closeBtn) closeBtn.focus();
+    }
+
+    if(closeBtn) closeBtn.addEventListener('click', closeReader);
+    if(overlay) overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeReader(); });
+    function closeReader(){
+      if(overlay) overlay.classList.remove('open');
+      if(overlay) overlay.setAttribute('aria-hidden','true');
+      if(contentEl) contentEl.innerHTML = '';
+      if(cards && cards.length && cards[0]) cards[0].focus();
+    }
+  </script>
+</body>
+</html>
